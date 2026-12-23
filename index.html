@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Story Written in Stars</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/memories.css">
+
+    <link rel="stylesheet" href="css/developers.css">
+
+    <link rel="stylesheet" href="css/events.css">
+
+    <link rel="stylesheet" href="css/birthday.css">
+
+    <meta name="theme-color" content="#050816">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+
+</head>
+
+<body>
+
+    <section id="pinGate" aria-label="Site access verification">
+    <div id="pinGateCard">
+        <div class="pinGateIcon">✦</div>
+
+        <p class="pinGateEyebrow">A little secret</p>
+
+        <h1>Enter the PIN</h1>
+
+        <p id="pinGateMessage">
+            Enter the code to enter our little universe.
+        </p>
+
+        <input
+            id="sitePinInput"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="off"
+            aria-label="PIN"
+        >
+
+        <button id="sitePinButton" type="button">
+            Enter ✦
+        </button>
+
+        <p id="pinGateError" role="alert" aria-live="polite"></p>
+    </div>
+    </section>
+
+    <!-- =========================
+         Background
+    ========================== -->
+
+    <canvas id="starCanvas"></canvas>
+
+    <!-- =========================
+         Intro Screen
+    ========================== -->
+
+    <section id="intro">
+
+        <div id="content">
+
+            <h1 id="mainTitle">
+                Our Story Written in Stars
+            </h1>
+
+            <div id="dedication">
+
+                <p id="forRuhani">
+                    For Ruhani.
+                </p>
+
+                <p id="fromOmar">
+                    From Omar.
+                </p>
+
+            </div>
+
+            <button id="startButton">
+                ✨ Begin Our Journey ✨
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ======================================================
+                    MAIN HUB
+====================================================== -->
+
+<section id="mainHub">
+
+    <div id="hubContent">
+
+        <h1 id="hubTitle">
+
+            Our Story Written in Stars
+
+        </h1>
+
+        <p id="hubSubtitle">
+
+            Choose where your heart wants to wander.
+
+        </p>
+
+        <div id="hubGrid">
+
+            <button class="hubCard" id="storyCard">
+
+                <span class="hubIcon">📖</span>
+
+                <span class="hubName">
+
+                    Story
+
+                </span>
+
+            </button>
+
+            <button class="hubCard" id="memoryCard">
+
+                <span class="hubIcon">📸</span>
+
+                <span class="hubName">
+
+                    Our Memories
+
+                </span>
+
+            </button>
+
+            <button class="hubCard" id="playlistCard">
+
+    <span class="hubIcon">🎵</span>
+
+    <span class="hubName">
+        Playlist
+    </span>
+
+</button>
+
+            <button class="hubCard" id="eventsCard">
+    <span class="hubIcon">📅</span>
+    <span class="hubName">
+        Events
+    </span>
+</button>
+
+            <button class="hubCard" id="toolsCard">
+
+    <span class="hubIcon">🛠️</span>
+
+    <span class="hubName">
+        Tools
+    </span>
+
+</button>
+
+<button class="hubCard comingSoonHubCard" id="comingSoonCard" type="button">
+
+    <span class="hubIcon">🚀💖</span>
+
+    <span class="hubName">
+        More Coming Soon
+    </span>
+
+</button>
+
+        </div>
+
+    </div>
+
+</section>
+
+ <!-- ==========================
+         MENU BUTTON
+    ========================== -->
+
+    <button id="menuBtn">
+
+    <div id="galaxy">
+
+    <span class="core"></span>
+
+    <span class="orbit orbit1"></span>
+
+    <span class="orbit orbit2"></span>
+
+    <span class="orbit orbit3"></span>
+
+    <span class="star s1"></span>
+
+    <span class="star s2"></span>
+
+    <span class="star s3"></span>
+
+    <span class="star s4"></span>
+
+    <span class="star s5"></span>
+
+</div>
+
+</button>
+
+    <!-- ==========================
+         SIDE MENU
+    ========================== -->
+
+    <nav id="sideMenu">
+
+        <button id="closeMenu">
+
+        ✕
+
+    </button>
+
+        <div id="menuHeader">
+
+    <div id="menuStar">
+
+        ✦
+
+    </div>
+
+    <h2>
+
+        Our Story
+
+    </h2>
+
+    <p>
+
+        Written in Stars
+
+    </p>
+
+</div>
+
+<div class="menuDivider"></div>
+
+        <ul>
+
+    <li id="homeItem">
+        🏠 Home
+    </li>
+
+    <li id="storyItem">
+        📖 Story
+    </li>
+
+    <li id="memoryItem">
+        📸 Our Memories
+    </li>
+
+    <li id="playlistItem">
+        🎵 Playlist
+    </li>
+
+    <li id="eventsItem">
+        📅 Events
+    </li>
+
+    <li id="toolsItem">
+        🛠️ Tools
+    </li>
+
+</ul>
+
+    </nav>
+
+    <div id="menuOverlay"></div>
+
+   <!-- =========================
+         Chapter Screen
+   ========================== -->
+
+   <section id="chapter1">
+
+    <button id="storyBackButton" type="button">
+    ← Back to Main Hub
+</button>
+
+     <div id="chapterContent" class="hiddenContent">
+
+        <div id="chapterTop">
+
+            <h2 id="chapterNumber"></h2>
+
+            <h1 id="chapterTitle"></h1>
+
+            <p id="chapterDate" class="chapterDate"></p>
+
+        </div>
+
+        <div id="chapterMiddle">
+
+            <div id="storyWrapper">
+
+                <div id="storyScroll">
+
+                    <p id="chapterText" class="chapterText"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="chapterBottom">
+
+    <p id="pageIndicator"></p>
+
+    <div id="storyNavigation">
+
+        <button id="previousPageBtn" type="button">
+            ← Previous Page
+        </button>
+
+        <button id="previousChapterBtn" type="button">
+            ← Previous Chapter
+        </button>
+
+    </div>
+
+    <button id="memoryBtn">
+        ✨ The Beginning of Our Story
+    </button>
+
+    <button id="continueBtn">
+        Continue →
+    </button>
+
+</div>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                     OUR MEMORIES
+======================================================= -->
+
+<section id="memoriesSection">
+
+    <button id="memoriesBackButton" type="button">
+        ← Back to Main Hub
+    </button>
+
+    <div id="memoriesContent">
+
+        <div id="memoriesHeader">
+
+            <p id="memoriesEyebrow">
+                ✦ LITTLE MOMENTS ✦
+            </p>
+
+            <h1 id="memoriesTitle">
+                Our Memories
+            </h1>
+
+            <p id="memoriesSubtitle">
+                Every picture holds another heartbeat.
+            </p>
+
+        </div>
+
+        <div id="memoriesGrid"></div>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                 MEMORY FULLSCREEN VIEWER
+======================================================= -->
+
+<div
+    id="memoryLightbox"
+    aria-hidden="true"
+>
+
+    <button
+        id="memoryClose"
+        type="button"
+        aria-label="Close memory"
+    >
+        ×
+    </button>
+
+    <button
+        id="memoryPrev"
+        type="button"
+        aria-label="Previous memory"
+    >
+        ❮
+    </button>
+
+    <div id="memoryStage">
+
+        <img
+            id="memoryImage"
+            src=""
+            alt=""
+            draggable="false"
+        >
+
+    </div>
+
+    <button
+        id="memoryNext"
+        type="button"
+        aria-label="Next memory"
+    >
+        ❯
+    </button>
+
+</div>
+
+<!-- =======================================================
+                    EVENTS
+======================================================= -->
+
+<section id="eventsSection">
+
+    <div id="eventsContent">
+
+        <div id="eventsHeader">
+
+            <p id="eventsEyebrow">
+                ✦ MOMENTS WORTH CELEBRATING ✦
+            </p>
+
+            <h1 id="eventsTitle">
+                Our Events
+            </h1>
+
+            <p id="eventsSubtitle">
+                Little moments we get to remember.
+            </p>
+
+        </div>
+
+        <div id="eventsGrid">
+
+            <button
+                class="eventCard"
+                id="birthdayEventCard"
+                type="button"
+            >
+
+                <div class="eventCardGlow"></div>
+
+                <div class="eventCardIcon">
+                    🎂
+                </div>
+
+                <div class="eventCardInfo">
+
+                    <p class="eventCardLabel">
+                        SPECIAL EVENT
+                    </p>
+
+                    <h2>
+                        Her 17th Birthday
+                    </h2>
+
+                    <p class="eventCardDate">
+                        25 September 2026
+                    </p>
+
+                    <p class="eventCardDescription">
+                        A little birthday experience, made just for her.
+                    </p>
+
+                </div>
+
+                <span
+                    class="eventCardArrow"
+                    aria-hidden="true"
+                >
+                    →
+                </span>
+
+            </button>
+
+        </div>
+
+        <button
+            id="eventsBackButton"
+            type="button"
+        >
+            ← Back to Home
+        </button>
+
+    </div>
+
+    <div id="birthdayExperience">
+
+    <!-- BIRTHDAY EXPERIENCE BACK BUTTON -->
+    <button
+        id="birthdayExperienceBack"
+        type="button"
+    >
+        ← Back to Events
+    </button>
+
+    <!-- BACKGROUND LAYERS -->
+    <div id="birthdayNebula">
+        <div class="birthdayNebulaBlob birthdayB1"></div>
+        <div class="birthdayNebulaBlob birthdayB2"></div>
+        <div class="birthdayNebulaBlob birthdayB3"></div>
+    </div>
+
+    <div id="birthdayStars"></div>
+
+    <div
+        class="birthdayAmbientGlow"
+        id="birthdayAmbientGlow"
+    ></div>
+
+    <!-- INTRO -->
+    <section
+        id="birthdayIntroScene"
+        class="birthdayScene birthdaySceneActive"
+    >
+
+        <div class="birthdayIntroEyebrow">
+            A Birthday Event
+        </div>
+
+        <h1 class="birthdayIntroTitle">
+            Something is waiting for you
+        </h1>
+
+        <p class="birthdayIntroSubtitle">
+            Take a moment.
+            There is a little birthday surprise
+            waiting on the other side.
+        </p>
+
+        <button
+            id="birthdayBeginButton"
+            class="birthdayPrimaryButton"
+            type="button"
+        >
+            Begin
+        </button>
+
+    </section>
+
+    <!-- CAKE -->
+    <section
+        id="birthdayCakeScene"
+        class="birthdayScene"
+    >
+
+        <div
+            id="birthdayWishText"
+            class="birthdayWishText"
+        >
+
+            <div class="birthdayWishTitle">
+                Make a wish
+            </div>
+
+            <div class="birthdayWishHint">
+                Then blow out the candles
+            </div>
+
+        </div>
+
+        <div class="birthdayCakeWrapper">
+
+            <div class="birthdayCakeShadow"></div>
+
+            <div
+                class="birthdayCake"
+                id="birthdayCakeElement"
+            >
+
+                <div class="birthdayCandleGlow"></div>
+
+                <div class="birthdayTierBottom"></div>
+
+                <div class="birthdayCreamLine"></div>
+
+                <div class="birthdayTierTop"></div>
+
+                <div class="birthdayFrostingTop">
+
+                    <div class="birthdayDrips">
+
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+
+                    </div>
+
+                    <div class="birthdayPearls"></div>
+
+                </div>
+
+                <div class="birthdayCandles">
+
+                    <div class="birthdayCandle">
+                        <div class="birthdayWick"></div>
+
+                        <div class="birthdayFlame">
+                            <div class="birthdayFlameCore"></div>
+                        </div>
+
+                        <div class="birthdaySmoke">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="birthdayCandle">
+                        <div class="birthdayWick"></div>
+
+                        <div class="birthdayFlame">
+                            <div class="birthdayFlameCore"></div>
+                        </div>
+
+                        <div class="birthdaySmoke">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="birthdayCandle">
+                        <div class="birthdayWick"></div>
+
+                        <div class="birthdayFlame">
+                            <div class="birthdayFlameCore"></div>
+                        </div>
+
+                        <div class="birthdaySmoke">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="birthdayCandle">
+                        <div class="birthdayWick"></div>
+
+                        <div class="birthdayFlame">
+                            <div class="birthdayFlameCore"></div>
+                        </div>
+
+                        <div class="birthdaySmoke">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="birthdayCandle">
+                        <div class="birthdayWick"></div>
+
+                        <div class="birthdayFlame">
+                            <div class="birthdayFlameCore"></div>
+                        </div>
+
+                        <div class="birthdaySmoke">
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button
+            id="birthdayBlowButton"
+            class="birthdayPrimaryButton birthdayBlowButton"
+            type="button"
+        >
+            Blow Out Candles
+        </button>
+
+    </section>
+
+    <!-- AGE -->
+    <section
+        id="birthdayAgeScene"
+        class="birthdayScene"
+    >
+
+        <canvas id="birthdayParticleCanvas"></canvas>
+
+        <div class="birthdayAgeLabel">
+            And just like that...
+        </div>
+
+        <div class="birthdayAgeNumber">
+
+            <span
+                id="birthdayDigitOne"
+                class="birthdayAgeDigit"
+            >
+                1
+            </span>
+
+            <span
+                class="birthdayChangingDigit"
+                id="birthdayChangingDigit"
+            >
+
+                <span
+                    id="birthdayDigitSix"
+                    class="birthdayAgeDigit"
+                >
+                    6
+                </span>
+
+                <span
+                    id="birthdayDigitSeven"
+                    class="birthdayAgeDigit"
+                >
+                    7
+                </span>
+
+            </span>
+
+        </div>
+
+    </section>
+
+    <!-- GREETING -->
+    <section
+        id="birthdayGreetingScene"
+        class="birthdayScene"
+    >
+
+        <div class="birthdayGreetingSmall">
+            September 25
+        </div>
+
+        <h1 class="birthdayGreetingTitle">
+            Happy Birthday
+        </h1>
+
+        <div class="birthdayGreetingAge">
+            17 ✨
+        </div>
+
+        <p class="birthdayGreetingMessage">
+            May this year bring you beautiful moments,
+            unforgettable memories,
+            and many reasons to smile.
+        </p>
+
+        <button
+            id="birthdayRestartButton"
+            class="birthdayPrimaryButton birthdayRestartButton"
+            type="button"
+        >
+            Experience Again
+        </button>
+
+    </section>
+
+    <!-- TRANSITION FLASH -->
+    <div id="birthdayTransitionFlash"></div>
+
+</div>
+
+</section>
+
+<!-- =======================================================
+                    TOOLS
+======================================================= -->
+
+<section id="toolsSection">
+
+    <div id="toolsContent">
+
+        <div id="toolsHeader">
+
+            <p id="toolsEyebrow">
+                ✦ LITTLE THINGS FOR US ✦
+            </p>
+
+            <h1 id="toolsTitle">
+                Tools
+            </h1>
+
+            <p id="toolsSubtitle">
+                A few little things made just for us.
+            </p>
+
+        </div>
+
+        <div id="toolsGrid">
+
+            <button class="toolCard" id="ageToolCard">
+
+                <span class="toolIcon">⏳</span>
+
+                <span class="toolName">
+                    Age and Time
+                </span>
+
+                <span class="toolDescription">
+                    See how time passes by.
+                </span>
+
+            </button>
+
+            <button class="toolCard" id="countdownToolCard">
+
+                <span class="toolIcon">🎂</span>
+
+                <span class="toolName">
+                    Countdowns
+                </span>
+
+                <span class="toolDescription">
+                    Count down to our special days.
+                </span>
+
+            </button>
+
+            <button class="toolCard" id="notesToolCard">
+
+                <span class="toolIcon">📝</span>
+
+                <span class="toolName">
+                    Notes
+                </span>
+
+                <span class="toolDescription">
+                    Keep little thoughts here.
+                </span>
+
+            </button>
+
+            <button class="toolCard" id="developerToolCard">
+
+                <span class="toolIcon">👨‍💻</span>
+
+                <span class="toolName">
+                    About the Developers
+                </span>
+
+                <span class="toolDescription">
+                    Meet the people behind this little universe.
+                </span>
+
+            </button>
+
+        </div>
+
+        <button id="toolsBackButton">
+            ← Back to Home
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+             ABOUT THE DEVELOPERS
+======================================================= -->
+
+<section id="developersSection">
+
+    <div id="developersStage">
+
+        <!-- Fireworks will be created here by developers.js -->
+        <div id="developerFireworks"></div>
+
+        <!-- Cinematic credit crawl -->
+        <div id="developerCreditsViewport">
+
+            <div id="developerCredits">
+
+                <div class="developerOpening">
+                    <p class="developerSmallTitle">
+                        A SPECIAL PRESENTATION
+                    </p>
+
+                    <h1>
+                        OUR STORY
+                    </h1>
+
+                    <p>
+                        THE CREDITS
+                    </p>
+                </div>
+
+                <!-- Credit entries will be generated here -->
+                <div id="developerCreditList"></div>
+
+                <div class="developerEnding">
+
+                    <p>
+                        MADE WITH
+                    </p>
+
+                    <h1>
+                        TOO MUCH LOVE
+                    </h1>
+
+                    <p>
+                        AND A LITTLE BIT OF CHAOS.
+                    </p>
+
+                    <div class="developerFinalStar">
+                        ✦
+                    </div>
+
+                    <p>
+                        THE END
+                    </p>
+
+                    <p>
+                        ...or maybe just another beginning.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Exit -->
+        <button
+            id="developersBackButton"
+            type="button"
+        >
+            ← Back to Tools
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                    NOTES
+======================================================= -->
+
+<section id="notesSection">
+
+    <div id="notesContent">
+
+        <!-- =========================
+                NOTES HEADER
+        ========================== -->
+
+        <div id="notesHeader">
+
+            <p id="notesEyebrow">
+                ✦ LITTLE THOUGHTS ✦
+            </p>
+
+            <h1 id="notesTitle">
+                Notes
+            </h1>
+
+            <p id="notesSubtitle">
+                Words worth keeping.
+            </p>
+
+        </div>
+
+        <!-- =========================
+                NEW NOTE BUTTON
+        ========================== -->
+
+        <button id="newNoteButton">
+            <span>＋</span>
+            New Note
+        </button>
+
+        <!-- =========================
+                NOTE EDITOR
+        ========================== -->
+
+        <div id="noteEditor" class="hidden">
+
+            <div id="noteEditorHeader">
+
+                <h2 id="noteEditorTitle">
+                    New Note
+                </h2>
+
+            </div>
+
+            <label
+                class="noteFieldLabel"
+                for="noteTitleInput"
+            >
+                Title
+            </label>
+
+            <input
+                type="text"
+                id="noteTitleInput"
+                maxlength="100"
+                placeholder="Give your note a title..."
+                autocomplete="off"
+            >
+
+            <label
+                class="noteFieldLabel"
+                for="noteBodyInput"
+            >
+                Your note
+            </label>
+
+            <textarea
+                id="noteBodyInput"
+                maxlength="10000"
+                placeholder="Write whatever you want to remember..."
+            ></textarea>
+
+            <div id="noteEditorActions">
+
+                <button
+                    id="cancelNoteButton"
+                    type="button"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    id="saveNoteButton"
+                    type="button"
+                >
+                    Save Note
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+                EMPTY STATE
+        ========================== -->
+
+        <div id="notesEmptyState">
+
+            <div id="notesEmptyIcon">
+                ✦
+            </div>
+
+            <h2>
+                No notes yet
+            </h2>
+
+            <p>
+                Maybe there's something you want to remember.
+            </p>
+
+            <button id="emptyNewNoteButton">
+                ＋ Write your first note
+            </button>
+
+        </div>
+
+        <!-- =========================
+                NOTES LIST
+        ========================== -->
+
+        <div id="notesList">
+            <!-- Notes generated by notes.js -->
+        </div>
+
+        <!-- =========================
+                BACK BUTTON
+        ========================== -->
+
+        <button id="notesBackButton">
+            ← Back to Tools
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+              AGE & TIME CALCULATOR
+======================================================= -->
+
+<section id="ageCalculatorSection">
+
+    <div id="ageCalculatorContent">
+
+        <div id="ageCalculatorHeader">
+
+            <p class="ageEyebrow">
+                ✦ TIME WRITTEN IN STARS ✦
+            </p>
+
+            <h1>
+                Age & Time
+            </h1>
+
+            <p>
+                Some moments are worth counting.
+            </p>
+
+        </div>
+
+        <!-- =========================
+                MODE SWITCHER
+        ========================== -->
+
+        <div id="ageModeSwitcher">
+
+            <button
+                class="ageModeButton active"
+                data-mode="her"
+            >
+                👩 My Age
+            </button>
+
+            <button
+                class="ageModeButton"
+                data-mode="me"
+            >
+                👨 His Age
+            </button>
+
+            <button
+                class="ageModeButton"
+                data-mode="us"
+            >
+                💕 Our Time
+            </button>
+
+        </div>
+
+        <!-- =========================
+                HER AGE
+        ========================== -->
+
+        <div
+            class="ageModeContent active"
+            id="herAgeContent"
+        >
+
+            <div class="ageResultCard">
+
+                <p class="ageResultLabel">
+                    My age
+                </p>
+
+                <h2 id="herAgeMain">
+                    —
+                </h2>
+
+                <p id="herAgeExact">
+                    Calculating...
+                </p>
+
+                <div class="ageStatsGrid">
+
+                    <div class="ageStat">
+
+                        <span id="herDays">
+                            —
+                        </span>
+
+                        <small>
+                            Days
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="herHours">
+                            —
+                        </span>
+
+                        <small>
+                            Hours
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="herMinutes">
+                            —
+                        </span>
+
+                        <small>
+                            Minutes
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="herSeconds">
+                            —
+                        </span>
+
+                        <small>
+                            Seconds
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="beforeRelationshipCard">
+
+                <span class="beforeRelationshipIcon">
+                    💕
+                </span>
+
+                <p class="beforeRelationshipLabel">
+                    Time she spent without him
+                </p>
+
+                <h3 id="herBeforeUs">
+                    —
+                </h3>
+
+                <p id="herBeforeUsExact">
+                    From 25 September 2009
+                    to 23 May 2024
+                </p>
+
+                <div class="beforeRelationshipStats">
+
+                    <span>
+                        <strong id="herBeforeDays">—</strong>
+                        days
+                    </span>
+
+                    <span>
+                        <strong id="herBeforeHours">—</strong>
+                        hours
+                    </span>
+
+                    <span>
+                        <strong id="herBeforeMinutes">—</strong>
+                        minutes
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+                MY AGE
+        ========================== -->
+
+        <div
+            class="ageModeContent"
+            id="myAgeContent"
+        >
+
+            <div class="ageResultCard">
+
+                <p class="ageResultLabel">
+                    His age
+                </p>
+
+                <h2 id="myAgeMain">
+                    —
+                </h2>
+
+                <p id="myAgeExact">
+                    Calculating...
+                </p>
+
+                <div class="ageStatsGrid">
+
+                    <div class="ageStat">
+
+                        <span id="myDays">
+                            —
+                        </span>
+
+                        <small>
+                            Days
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="myHours">
+                            —
+                        </span>
+
+                        <small>
+                            Hours
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="myMinutes">
+                            —
+                        </span>
+
+                        <small>
+                            Minutes
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="mySeconds">
+                            —
+                        </span>
+
+                        <small>
+                            Seconds
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="beforeRelationshipCard">
+
+                <span class="beforeRelationshipIcon">
+                    💕
+                </span>
+
+                <p class="beforeRelationshipLabel">
+                    Time he spent without her
+                </p>
+
+                <h3 id="myBeforeUs">
+                    —
+                </h3>
+
+                <p id="myBeforeUsExact">
+                    From 4 March 2009
+                    to 23 May 2024
+                </p>
+
+                <div class="beforeRelationshipStats">
+
+                    <span>
+                        <strong id="myBeforeDays">—</strong>
+                        days
+                    </span>
+
+                    <span>
+                        <strong id="myBeforeHours">—</strong>
+                        hours
+                    </span>
+
+                    <span>
+                        <strong id="myBeforeMinutes">—</strong>
+                        minutes
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+                OUR TIME
+        ========================== -->
+
+        <div
+            class="ageModeContent"
+            id="ourTimeContent"
+        >
+
+            <div class="ageResultCard ourTimeCard">
+
+                <p class="ageResultLabel">
+                    Our time together
+                </p>
+
+                <h2 id="ourTimeMain">
+                    —
+                </h2>
+
+                <p id="ourTimeExact">
+                    Since 23 May 2024
+                </p>
+
+                <div class="ageStatsGrid">
+
+                    <div class="ageStat">
+
+                        <span id="ourDays">
+                            —
+                        </span>
+
+                        <small>
+                            Days
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="ourHours">
+                            —
+                        </span>
+
+                        <small>
+                            Hours
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="ourMinutes">
+                            —
+                        </span>
+
+                        <small>
+                            Minutes
+                        </small>
+
+                    </div>
+
+                    <div class="ageStat">
+
+                        <span id="ourSeconds">
+                            —
+                        </span>
+
+                        <small>
+                            Seconds
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <button id="ageCalculatorBackButton">
+            ← Back to Tools
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                COUNTDOWN SECTION
+======================================================= -->
+
+<section id="countdownSection">
+
+    <div id="countdownContent">
+
+        <!-- =========================
+                HEADER
+        ========================== -->
+
+        <div id="countdownHeader">
+
+            <p class="countdownEyebrow">
+                ✦ TIME WRITTEN IN STARS ✦
+            </p>
+
+            <h1>
+                Our Special Days
+            </h1>
+
+            <p>
+                Some moments are worth waiting for.
+            </p>
+
+        </div>
+
+        <!-- =========================
+                ACTIVE COUNTDOWN
+        ========================== -->
+
+        <div id="countdownMainCard">
+
+            <div id="countdownMainIcon">
+                ❤️
+            </div>
+
+            <p id="countdownMainLabel">
+                NEXT SPECIAL DAY
+            </p>
+
+            <h2 id="countdownMainTitle">
+                Our Anniversary
+            </h2>
+
+            <p id="countdownMainDate">
+                23 May
+            </p>
+
+            <div id="countdownStats">
+
+                <div class="countdownStat">
+
+                    <span id="countdownDays">
+                        —
+                    </span>
+
+                    <small>
+                        Days
+                    </small>
+
+                </div>
+
+                <div class="countdownStat">
+
+                    <span id="countdownHours">
+                        —
+                    </span>
+
+                    <small>
+                        Hours
+                    </small>
+
+                </div>
+
+                <div class="countdownStat">
+
+                    <span id="countdownMinutes">
+                        —
+                    </span>
+
+                    <small>
+                        Minutes
+                    </small>
+
+                </div>
+
+                <div class="countdownStat">
+
+                    <span id="countdownSeconds">
+                        —
+                    </span>
+
+                    <small>
+                        Seconds
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+                EVENT SELECTOR
+        ========================== -->
+
+        <div id="countdownEvents">
+
+            <button
+                class="countdownEvent"
+                data-event="anniversary"
+            >
+
+                <span class="countdownEventIcon">
+                    ❤️
+                </span>
+
+                <span class="countdownEventText">
+
+                    <strong>
+                        Our Anniversary
+                    </strong>
+
+                    <small>
+                        23 May
+                    </small>
+
+                </span>
+
+            </button>
+
+            <button
+                class="countdownEvent"
+                data-event="herBirthday"
+            >
+
+                <span class="countdownEventIcon">
+                    🎂
+                </span>
+
+                <span class="countdownEventText">
+
+                    <strong>
+                        My Birthday
+                    </strong>
+
+                    <small>
+                        25 September
+                    </small>
+
+                </span>
+
+            </button>
+
+            <button
+                class="countdownEvent"
+                data-event="myBirthday"
+            >
+
+                <span class="countdownEventIcon">
+                    🎂
+                </span>
+
+                <span class="countdownEventText">
+
+                    <strong>
+                        His Birthday
+                    </strong>
+
+                    <small>
+                        4 March
+                    </small>
+
+                </span>
+
+            </button>
+
+        </div>
+
+        <!-- =========================
+                BACK BUTTON
+        ========================== -->
+
+        <button id="countdownBackButton">
+            ← Back to Tools
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+                    PLAYLIST
+======================================================= -->
+
+<section id="playlistSection">
+
+    <div id="playlistContent">
+
+        <div id="playlistHeader">
+
+            <p id="playlistEyebrow">
+                ✦ OUR MUSIC ✦
+            </p>
+
+            <h1 id="playlistTitle">
+                Our Playlist
+            </h1>
+
+            <p id="playlistSubtitle">
+                Songs that became part of our story.
+            </p>
+
+        </div>
+
+        <!-- =========================
+             PLAYER
+        ========================== -->
+
+        <div id="playlistPlayer">
+
+            <div id="playerCover">
+
+                <div id="playerCoverPlaceholder">
+                    ♪
+                </div>
+
+            </div>
+
+            <div id="playerInfo">
+
+                <h2 id="playerSongTitle">
+                    No song selected
+                </h2>
+
+                <p id="playerArtist">
+                    Choose a song from our playlist
+                </p>
+
+            </div>
+
+            <div id="playerProgressArea">
+
+                <span id="currentTime">
+                    0:00
+                </span>
+
+                <input
+                    type="range"
+                    id="progressBar"
+                    min="0"
+                    max="100"
+                    value="0"
+                >
+
+                <span id="duration">
+                    0:00
+                </span>
+
+            </div>
+
+            <div id="playerControls">
+
+                <button
+                    id="shuffleBtn"
+                    class="playerControl secondaryControl"
+                    type="button"
+                    aria-label="Shuffle"
+                >
+                    🔀
+                </button>
+
+                <button
+                    id="prevTrack"
+                    class="playerControl"
+                    type="button"
+                    aria-label="Previous song"
+                >
+                    ❮
+                </button>
+
+                <button
+                    id="playPauseBtn"
+                    class="playerControl mainControl"
+                    type="button"
+                    aria-label="Play"
+                >
+                    ▶
+                </button>
+
+                <button
+                    id="nextTrack"
+                    class="playerControl"
+                    type="button"
+                    aria-label="Next song"
+                >
+                    ❯
+                </button>
+
+                <button
+                    id="repeatBtn"
+                    class="playerControl secondaryControl"
+                    type="button"
+                    aria-label="Repeat"
+                >
+                    🔁
+                </button>
+
+            </div>
+
+            <div id="volumeArea">
+
+                <span>
+                    🔊
+                </span>
+
+                <input
+                    type="range"
+                    id="volumeControl"
+                    min="0"
+                    max="1"
+                    step="0.01"
+                    value="1"
+                    aria-label="Volume"
+                >
+
+            </div>
+
+        </div>
+
+        <!-- =========================
+             SONG LIST
+        ========================== -->
+
+        <div id="playlistListContainer">
+
+            <div id="playlistListHeader">
+
+                <h2>
+                    Songs
+                </h2>
+
+                <span id="playlistCount">
+                    0 songs
+                </span>
+
+            </div>
+
+            <div id="playlistList">
+
+                <!-- Songs will be generated by playlist.js -->
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =======================================================
+     STORY GALLERY
+======================================================= -->
+
+<div id="storyGallery">
+
+    <div class="galleryBox">
+
+        <button id="closeGallery">✕</button>
+
+        <h2 id="galleryTitle">
+    The Beginning of Our Story
+</h2>
+
+<img
+    id="galleryImage"
+    src=""
+    alt="Story Screenshot"
+>
+
+        <div id="galleryDots"></div>
+
+        <div class="galleryButtons">
+
+            <button id="prevImage">
+                ← Previous
+            </button>
+
+            <button id="nextImage">
+                Next →
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+  <script src="js/data.js"></script>
+
+<script src="js/stars.js"></script>
+
+<script src="js/pin-gate.js"></script>
+
+<script src="js/gallery.js"></script>
+
+<script src="js/animations.js"></script> 
+
+<script src="js/chapter.js"></script>
+
+<script src="js/playlist.js"></script>
+
+<script src="js/memories.js"></script>
+
+<script src="js/developers.js"></script>
+
+<script src="js/main.js"></script>
+
+<script src="js/tools.js"></script>
+
+<script src="js/countdown.js"></script>
+
+<script src="js/notes.js"></script>
+
+<script src="js/events.js"></script>
+
+<script src="js/birthday.js"></script>
+
+</body>
+
+</html>

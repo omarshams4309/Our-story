@@ -1,0 +1,557 @@
+/* =========================================================
+   MEMORIES — GOOGLE PHOTOS STYLE GALLERY
+   ========================================================= */
+
+/* ---------- Memories page ---------- */
+
+#memoriesSection {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+        opacity 0.45s ease,
+        transform 0.45s ease;
+}
+
+#memoriesSection.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+#memoriesContent {
+    width: min(1400px, 94vw);
+    margin: 0 auto;
+    padding: 32px 0 50px;
+}
+
+/* ---------- Header ---------- */
+
+#memoriesHeader {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#memoriesEyebrow {
+    margin: 0 0 8px;
+    font-size: 0.78rem;
+    letter-spacing: 0.28em;
+    opacity: 0.65;
+}
+
+#memoriesTitle {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+#memoriesSubtitle {
+    margin: 10px 0 0;
+    font-size: 0.95rem;
+    opacity: 0.65;
+}
+
+/* ---------- Photo grid ---------- */
+
+#memoriesGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+/* Individual photo */
+
+.memoryTile {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    appearance: none;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.18);
+
+    transition:
+        transform 0.28s ease,
+        box-shadow 0.28s ease,
+        border-color 0.28s ease;
+}
+
+.memoryTile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    transition:
+        transform 0.4s ease,
+        filter 0.3s ease;
+}
+
+.memoryTile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.28);
+}
+
+.memoryTile:hover img {
+    transform: scale(1.035);
+}
+
+.memoryTile:active {
+    transform: scale(0.985);
+}
+
+/* ---------- Fullscreen viewer ---------- */
+
+#memoryLightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(5, 7, 18, 0.94);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 0.35s ease,
+        visibility 0.35s ease;
+}
+
+#memoryLightbox.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+/* ---------- Image stage ---------- */
+
+#memoryStage {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    touch-action: none;
+    user-select: none;
+}
+
+#memoryImage {
+    display: block;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    transform-origin: center center;
+
+    cursor: zoom-in;
+    user-select: none;
+    -webkit-user-drag: none;
+
+    transition:
+        opacity 0.22s ease,
+        transform 0.28s ease;
+}
+
+#memoryImage.zoomed {
+    cursor: grab;
+}
+
+#memoryImage.dragging {
+    cursor: grabbing;
+}
+
+/* Used by JS when changing pictures */
+
+#memoryImage.changing {
+    opacity: 0;
+    transform: scale(0.985);
+}
+
+/* ---------- Close button ---------- */
+
+#memoryClose {
+    position: absolute;
+    top: 18px;
+    right: 22px;
+
+    z-index: 5;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1;
+
+    cursor: pointer;
+
+    opacity: 0.65;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease,
+        transform 0.2s ease;
+}
+
+#memoryClose:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.12);
+    transform: scale(1.05);
+}
+
+/* ---------- Previous / next buttons ---------- */
+
+#memoryPrev,
+#memoryNext {
+    position: absolute;
+    top: 50%;
+
+    z-index: 5;
+
+    width: 58px;
+    height: 100px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 12px;
+
+    transform: translateY(-50%);
+
+    background: rgba(255, 255, 255, 0.025);
+    color: white;
+
+    font-size: 24px;
+
+    cursor: pointer;
+
+    opacity: 0.22;
+
+    transition:
+        opacity 0.2s ease,
+        background 0.2s ease;
+}
+
+#memoryPrev {
+    left: 12px;
+}
+
+#memoryNext {
+    right: 12px;
+}
+
+#memoryPrev:hover,
+#memoryNext:hover {
+    opacity: 0.7;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#memoryPrev.disabled,
+#memoryNext.disabled {
+    opacity: 0.04;
+    pointer-events: none;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 900px) {
+    #memoriesGrid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #memoriesContent {
+        width: 94vw;
+        padding-top: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    #memoriesGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    #memoriesHeader {
+        margin-bottom: 22px;
+    }
+
+    #memoriesTitle {
+        font-size: 2rem;
+    }
+
+    #memoriesSubtitle {
+        font-size: 0.85rem;
+    }
+
+    .memoryTile {
+        border-radius: 10px;
+    }
+
+    #memoryLightbox {
+        padding: 10px;
+    }
+
+    #memoryClose {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+        font-size: 28px;
+    }
+
+    #memoryPrev,
+    #memoryNext {
+        width: 42px;
+        height: 80px;
+        font-size: 19px;
+    }
+
+    #memoryPrev {
+        left: 4px;
+    }
+
+    #memoryNext {
+        right: 4px;
+    }
+}
+
+/* ---------- Very small screens ---------- */
+
+@media (max-width: 380px) {
+    #memoriesGrid {
+        gap: 5px;
+    }
+
+    .memoryTile {
+        border-radius: 8px;
+    }
+}
+/* =========================================================
+   MEMORIES PAGE SCROLLING
+   ========================================================= */
+
+#memoriesSection {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+/* Chrome / Edge / Safari */
+#memoriesSection::-webkit-scrollbar {
+    width: 7px;
+}
+
+#memoriesSection::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#memoriesSection::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+}
+
+#memoriesSection::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+/* Keep Memories content above the site's animated star layer */
+
+#memoriesContent {
+    position: relative;
+    z-index: 10;
+}
+
+#memoriesGrid {
+    position: relative;
+    z-index: 11;
+}
+
+.memoryTile {
+    position: relative;
+    z-index: 12;
+}
+
+/* =========================================================
+   MEMORIES — INTERACTION FIX
+   ========================================================= */
+
+/* Make the gallery tiles match the JavaScript class */
+.memory-tile {
+    position: relative;
+
+    display: block;
+
+    width: 100%;
+
+    aspect-ratio: 1 / 1;
+
+    padding: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    cursor: pointer;
+
+    appearance: none;
+
+    -webkit-appearance: none;
+
+    pointer-events: auto;
+}
+
+/* Make the image fill the tile */
+.memory-tile img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    pointer-events: none;
+}
+
+/* Make sure the actual Memories page owns scrolling */
+#memoriesSection {
+    position: fixed;
+
+    inset: 0;
+
+    height: 100vh;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    pointer-events: auto;
+
+    -webkit-overflow-scrolling: touch;
+
+    overscroll-behavior: contain;
+}
+
+/* Keep the gallery itself interactive */
+#memoriesContent,
+#memoriesGrid,
+.memory-tile {
+    pointer-events: auto;
+}
+
+/* =========================================================
+   MEMORIES — BACK TO MAIN HUB
+========================================================= */
+
+#memoriesBackButton{
+    position:fixed;
+
+    top:28px;
+    right:30px;
+
+    z-index:50;
+
+    padding:12px 20px;
+
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:999px;
+
+    background:rgba(255,255,255,.055);
+    backdrop-filter:blur(14px);
+
+    color:rgba(255,255,255,.78);
+
+    font-family:"Quicksand",sans-serif;
+    font-size:.92rem;
+    font-weight:600;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,.18);
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        color .3s ease,
+        box-shadow .3s ease;
+}
+
+#memoriesBackButton:hover{
+    transform:translateY(-2px);
+
+    background:rgba(255,255,255,.10);
+
+    color:#ffffff;
+
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.25),
+        0 0 20px rgba(150,180,255,.08);
+}
+
+#memoriesBackButton:active{
+    transform:translateY(0) scale(.98);
+}
+
+@media(max-width:600px){
+
+    #memoriesBackButton{
+        top:16px;
+        right:16px;
+
+        padding:10px 16px;
+
+        font-size:.82rem;
+    }
+
+}

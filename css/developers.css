@@ -1,0 +1,747 @@
+/* =========================================================
+   ABOUT THE DEVELOPERS
+   CINEMATIC END CREDITS
+   ========================================================= */
+
+#developersSection {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(80, 90, 150, 0.16),
+            transparent 45%
+        ),
+        #050711;
+
+    color: #ffffff;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.985);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s ease;
+}
+
+#developersSection.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+/* =========================================================
+   MAIN STAGE
+   ========================================================= */
+
+#developersStage {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    perspective: 800px;
+}
+
+/* =========================================================
+   CREDIT VIEWPORT
+   ========================================================= */
+
+#developerCreditsViewport {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+
+    text-align: center;
+
+    /* Fade the credits near the edges */
+    mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 10%,
+        black 88%,
+        transparent 100%
+    );
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        black 10%,
+        black 88%,
+        transparent 100%
+    );
+}
+
+/* =========================================================
+   CINEMATIC CREDIT ROLL — FINAL
+   ========================================================= */
+
+#developerCredits {
+    position: absolute;
+
+    left: 50%;
+    top: 100%;
+
+    width: min(700px, 88vw);
+
+    padding-bottom: 30vh;
+
+    text-align: center;
+
+    transform: translateX(-50%);
+
+    animation: developerCreditRoll 85s linear forwards;
+
+    will-change: transform;
+}
+
+/* =========================================================
+   CREDIT MOVEMENT
+   ========================================================= */
+
+@keyframes developerCreditRoll {
+
+    0% {
+        transform:
+            translateX(-50%)
+            translateY(0);
+    }
+
+    100% {
+        transform:
+            translateX(-50%)
+            translateY(
+                calc(-100% - 100vh)
+            );
+    }
+
+}
+
+/* =========================================================
+   OPENING TITLE
+   ========================================================= */
+
+.developerOpening {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.developerOpening .developerSmallTitle {
+    margin: 0;
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.4em;
+
+    opacity: 0.55;
+}
+
+.developerOpening h1 {
+    margin: 0;
+
+    font-size: clamp(2.5rem, 7vw, 5rem);
+
+    letter-spacing: 0.15em;
+
+    font-weight: 600;
+
+    text-shadow:
+        0 0 25px rgba(255, 255, 255, 0.15);
+}
+
+.developerOpening p:last-child {
+    margin: 0;
+
+    font-size: 1rem;
+
+    letter-spacing: 0.5em;
+
+    opacity: 0.7;
+}
+
+/* =========================================================
+   CREDIT GROUPS
+   ========================================================= */
+
+.developerCreditGroup {
+    margin-bottom: 105px;
+
+    opacity: 0.9;
+}
+
+.developerCreditRole {
+    margin: 0 0 16px;
+
+    font-size: 1.25rem;
+
+    letter-spacing: 0.33em;
+
+    text-transform: uppercase;
+
+    opacity: 0.48;
+}
+
+.developerCreditName {
+    margin: 0;
+
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+
+    font-weight: 500;
+
+    letter-spacing: 0.08em;
+
+    line-height: 1.5;
+
+    text-shadow:
+        0 0 18px rgba(255, 255, 255, 0.08);
+}
+
+.developerCreditDescription {
+    margin: 10px auto 0;
+
+    max-width: 500px;
+
+    font-size: 1.125rem;
+
+    line-height: 1.7;
+
+    opacity: 0.42;
+}
+
+/* =========================================================
+   SPECIAL "YOUR" CREDIT
+   ========================================================= */
+
+.developerCreditGroup.specialCredit {
+    margin-top: 40px;
+    margin-bottom: 130px;
+}
+
+.specialCredit .developerCreditRole {
+    opacity: 0.65;
+}
+
+.specialCredit .developerCreditName {
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+
+    font-weight: 600;
+
+    letter-spacing: 0.1em;
+
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.15),
+        0 0 45px rgba(150, 160, 255, 0.12);
+}
+
+/* =========================================================
+   FINAL SECTION
+   ========================================================= */
+
+.developerEnding {
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 20px;
+}
+
+.developerEnding p {
+    margin: 0;
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.35em;
+
+    opacity: 0.5;
+}
+
+.developerEnding h1 {
+    margin: 0;
+
+    font-size: clamp(2rem, 6vw, 4rem);
+
+    letter-spacing: 0.12em;
+
+    font-weight: 500;
+}
+
+.developerFinalStar {
+    margin: 45px 0;
+
+    font-size: 2rem;
+
+    opacity: 0.65;
+
+    animation: developerStarPulse 3s ease-in-out infinite;
+}
+
+@keyframes developerStarPulse {
+
+    0%,
+    100% {
+        opacity: 0.35;
+        transform: scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+}
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+#developersBackButton {
+    position: absolute;
+
+    bottom: 24px;
+    left: 50%;
+
+    z-index: 20;
+
+    transform: translateX(-50%);
+
+    padding: 10px 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+
+    border-radius: 999px;
+
+    background: rgba(255, 255, 255, 0.04);
+
+    color: rgba(255, 255, 255, 0.65);
+
+    font-family: inherit;
+
+    font-size: 0.8rem;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+#developersBackButton:hover {
+    background: rgba(255, 255, 255, 0.09);
+
+    color: white;
+
+    transform:
+        translateX(-50%)
+        translateY(-2px);
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    #developerCredits {
+        width: 86vw;
+
+        animation-duration: 75s;
+    }
+
+    .developerCreditGroup {
+        margin-bottom: 85px;
+    }
+
+    .developerCreditRole {
+        font-size: 0.65rem;
+
+        letter-spacing: 0.28em;
+    }
+
+    .developerCreditName {
+        font-size: 1.15rem;
+    }
+
+    .developerCreditDescription {
+        font-size: 0.78rem;
+    }
+
+    .developerOpening h1 {
+        letter-spacing: 0.1em;
+    }
+
+    .developerOpening p:last-child {
+        letter-spacing: 0.35em;
+    }
+
+    .developerEnding h1 {
+        letter-spacing: 0.08em;
+    }
+}
+
+/* =========================================================
+   FULL-SCREEN CINEMATIC STAGE
+   ========================================================= */
+
+#developersSection {
+    position: fixed;
+    inset: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    max-width: none;
+    max-height: none;
+
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+#developersStage {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+    max-height: none;
+}
+/* =========================================================
+   CINEMATIC CREDIT ROLL — FIX
+   ========================================================= */
+
+#developerCreditsViewport {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    display: block;
+}
+
+#developerCredits {
+    position: absolute;
+
+    left: 50%;
+    top: 100%;
+
+    width: min(700px, 88vw);
+
+    transform: translateX(-50%);
+
+    text-align: center;
+
+    animation-name: developerCreditRoll;
+    animation-duration: 85s;
+    animation-timing-function: linear;
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+
+    will-change: transform;
+}
+
+/* =========================================================
+   INTERACTIVE FIREWORKS
+   ========================================================= */
+
+#developerFireworks {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.developerFirework {
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    pointer-events: none;
+}
+
+.developerFireworkParticle {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 14px rgba(190, 200, 255, 0.7);
+
+    opacity: 0;
+
+    animation:
+        developerFireworkParticle 900ms
+        cubic-bezier(.15,.75,.25,1)
+        var(--delay)
+        forwards;
+}
+
+@keyframes developerFireworkParticle {
+
+    0% {
+        opacity: 1;
+
+        transform:
+            translate3d(0, 0, 0)
+            scale(1.2);
+    }
+
+    70% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate3d(var(--fx), var(--fy), 0)
+            scale(0.15);
+    }
+}
+/* =========================================================
+   FINAL OUTRO MESSAGE
+   ========================================================= */
+
+#developerFinalMessage {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 15;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    box-sizing: border-box;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    transform: translateY(10px);
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+#developerFinalMessage.visible {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+/* Small heading */
+
+.developerFinalEyebrow {
+    margin: 0 0 18px;
+
+    font-size: 0.7rem;
+
+    letter-spacing: 0.45em;
+
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,.55);
+}
+
+/* Main message */
+
+#developerFinalMessage h1 {
+    margin: 0;
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(2.2rem, 6vw, 4.5rem);
+
+    font-weight: 400;
+
+    letter-spacing: 0.08em;
+
+    color: #ffffff;
+
+    text-shadow:
+        0 0 25px rgba(255,255,255,.12),
+        0 0 60px rgba(150,160,255,.10);
+}
+
+/* Supporting sentence */
+
+.developerFinalText {
+    max-width: 600px;
+
+    margin: 22px auto 0;
+
+    font-size:
+        clamp(.9rem, 2vw, 1.05rem);
+
+    line-height: 1.8;
+
+    letter-spacing: 0.04em;
+
+    color:
+        rgba(255,255,255,.58);
+}
+
+/* =========================================================
+   FIREWORKS LAYER
+   ========================================================= */
+
+#developerFireworks {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 30;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+.developerFirework {
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    pointer-events: none;
+}
+
+.developerFireworkParticle {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 4px;
+    height: 4px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255,255,255,.95);
+
+    box-shadow:
+        0 0 6px rgba(255,255,255,.9),
+        0 0 14px rgba(190,200,255,.7);
+
+    opacity: 0;
+
+    animation:
+        developerFireworkParticle
+        900ms
+        cubic-bezier(.15,.75,.25,1)
+        var(--delay)
+        forwards;
+}
+
+@keyframes developerFireworkParticle {
+
+    0% {
+        opacity: 1;
+
+        transform:
+            translate3d(0,0,0)
+            scale(1.2);
+    }
+
+    70% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translate3d(
+                var(--fx),
+                var(--fy),
+                0
+            )
+            scale(.15);
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    #developerFinalMessage {
+        padding: 24px;
+    }
+
+    .developerFinalEyebrow {
+        font-size: .6rem;
+
+        letter-spacing: .3em;
+    }
+
+    #developerFinalMessage h1 {
+        font-size: 2.2rem;
+
+        letter-spacing: .05em;
+    }
+
+    .developerFinalText {
+        font-size: .85rem;
+
+        max-width: 330px;
+    }
+}

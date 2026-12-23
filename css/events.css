@@ -1,0 +1,358 @@
+/* =====================================================
+                    EVENTS PAGE
+===================================================== */
+
+#eventsSection{
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transform:scale(1.02);
+    transition:
+        opacity .8s ease,
+        transform .8s cubic-bezier(.22,1,.36,1);
+    z-index:18;
+}
+
+#eventsSection.active{
+    opacity:1;
+    pointer-events:auto;
+    transform:scale(1);
+}
+
+#eventsContent{
+    width:min(1100px,92vw);
+    height:100%;
+    padding-top:110px;
+    padding-bottom:70px;
+    overflow-y:auto;
+    box-sizing:border-box;
+}
+
+#eventsHeader{
+    text-align:center;
+}
+
+#eventsEyebrow{
+    margin:0 0 12px;
+    font-size:.78rem;
+    letter-spacing:3px;
+    opacity:.72;
+}
+
+#eventsTitle{
+    margin:0;
+}
+
+#eventsSubtitle{
+    margin:12px 0 0;
+    opacity:.72;
+}
+
+#eventsGrid{
+    width:100%;
+    margin-top:55px;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:22px;
+}
+
+.eventCard{
+    position:relative;
+    width:100%;
+    min-height:190px;
+    display:flex;
+    align-items:center;
+    gap:26px;
+    padding:30px 34px;
+    box-sizing:border-box;
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:26px;
+    background:linear-gradient(
+        135deg,
+        rgba(255,255,255,.075),
+        rgba(255,255,255,.025)
+    );
+    color:inherit;
+    text-align:left;
+    cursor:pointer;
+    overflow:hidden;
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    box-shadow:
+        0 18px 50px rgba(0,0,0,.20),
+        inset 0 1px 0 rgba(255,255,255,.05);
+    transition:
+        transform .45s cubic-bezier(.22,1,.36,1),
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+.eventCard:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,255,255,.18);
+    box-shadow:
+        0 24px 60px rgba(0,0,0,.28),
+        0 0 32px rgba(150,180,255,.08);
+}
+
+.eventCard:focus-visible{
+    outline:2px solid rgba(255,255,255,.45);
+    outline-offset:4px;
+}
+
+.eventCardGlow{
+    position:absolute;
+    width:260px;
+    height:260px;
+    left:-90px;
+    top:-90px;
+    border-radius:50%;
+    background:radial-gradient(
+        circle,
+        rgba(255,190,210,.13),
+        transparent 68%
+    );
+    pointer-events:none;
+}
+
+.eventCardIcon{
+    position:relative;
+    z-index:1;
+    width:92px;
+    height:92px;
+    flex:0 0 92px;
+    display:grid;
+    place-items:center;
+    border-radius:24px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.08);
+    font-size:2.7rem;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+.eventCardInfo{
+    position:relative;
+    z-index:1;
+    min-width:0;
+}
+
+.eventCardLabel{
+    margin:0 0 7px;
+    font-size:.72rem;
+    letter-spacing:2.5px;
+    opacity:.58;
+}
+
+.eventCardInfo h2{
+    margin:0;
+    font-size:clamp(1.35rem,3vw,2rem);
+}
+
+.eventCardDate{
+    margin:8px 0 0;
+    opacity:.78;
+}
+
+.eventCardDescription{
+    margin:9px 0 0;
+    opacity:.58;
+    line-height:1.5;
+}
+
+.eventCardArrow{
+    position:relative;
+    z-index:1;
+    margin-left:auto;
+    flex:0 0 auto;
+    font-size:1.45rem;
+    opacity:.62;
+    transition:
+        transform .35s ease,
+        opacity .35s ease;
+}
+
+.eventCard:hover .eventCardArrow{
+    transform:translateX(5px);
+    opacity:.95;
+}
+
+#eventsBackButton{
+    display:block;
+    margin:38px auto 0;
+    padding:12px 24px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;
+    background:rgba(255,255,255,.055);
+    color:inherit;
+    font:inherit;
+    font-size:.9rem;
+    cursor:pointer;
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:
+        0 8px 24px rgba(0,0,0,.16),
+        inset 0 1px 0 rgba(255,255,255,.05);
+    transition:
+        transform .35s cubic-bezier(.22,1,.36,1),
+        background .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+#eventsBackButton:hover{
+    transform:translateY(-2px);
+    background:rgba(255,255,255,.09);
+    border-color:rgba(255,255,255,.20);
+    box-shadow:
+        0 12px 30px rgba(0,0,0,.22),
+        0 0 24px rgba(150,180,255,.06);
+}
+
+#eventsBackButton:active{
+    transform:translateY(0);
+}
+
+#eventsBackButton:focus-visible{
+    outline:2px solid rgba(255,255,255,.35);
+    outline-offset:3px;
+}
+@media (max-width:700px){
+
+    #eventsContent{
+        padding-top:95px;
+        padding-bottom:45px;
+    }
+
+    #eventsGrid{
+        margin-top:40px;
+    }
+
+    .eventCard{
+        min-height:170px;
+        gap:18px;
+        padding:24px 20px;
+        border-radius:22px;
+    }
+
+    .eventCardIcon{
+        width:68px;
+        height:68px;
+        flex-basis:68px;
+        border-radius:19px;
+        font-size:2.1rem;
+    }
+
+    .eventCardDescription{
+        font-size:.9rem;
+    }
+
+    .eventCardArrow{
+        display:none;
+    }
+}
+
+/* =================================
+   BIRTHDAY EXPERIENCE
+   ================================= */
+
+#birthdayExperience{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:30px;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(40,60,120,.18),
+            rgba(4,7,18,.97) 65%
+        );
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+
+    transition:
+        opacity .45s ease,
+        visibility .45s ease;
+}
+
+#birthdayExperience.active{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+
+.birthdayExperienceInner{
+    width:min(900px, 100%);
+    min-height:500px;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    position:relative;
+
+    padding:40px;
+
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:28px;
+
+    background:rgba(255,255,255,.035);
+
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+#birthdayExperienceContent{
+    text-align:center;
+}
+
+#birthdayExperienceContent h2{
+    margin:0 0 12px;
+}
+
+#birthdayExperienceContent p{
+    margin:0;
+    opacity:.7;
+}
+
+#birthdayExperienceBack{
+    position:absolute;
+    top:20px;
+    left:20px;
+
+    padding:9px 17px;
+
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:999px;
+
+    background:rgba(255,255,255,.05);
+    color:inherit;
+
+    font:inherit;
+    cursor:pointer;
+
+    transition:
+        transform .3s ease,
+        background .3s ease;
+}
+
+#birthdayExperienceBack:hover{
+    transform:translateY(-2px);
+    background:rgba(255,255,255,.09);
+}
