@@ -102,7 +102,7 @@ chapter4: {
 
         "assets/images/storm/storm1.jpg",
         "assets/images/storm/storm2.jpg",
-        "assets/images/storm/storm3.png",
+        "assets/images/storm/storm3.jpg",
         "assets/images/storm/storm4.jpg",
         "assets/images/storm/storm5.jpg",
         "assets/images/storm/storm6.jpg",
